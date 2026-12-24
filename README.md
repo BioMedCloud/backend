@@ -2,7 +2,7 @@
 
 The API server of BioMedCloud, a cloud computing platform for biomedical image analysis. It is built with FastAPI and uses MySQL, Redis, and AWS (S3, SES, Lambda, Batch). See [BioMedCloud](https://github.com/BioMedCloud) for an overview of all components.
 
-Related repositories: [`BioMedCloud-frontend`](https://github.com/BioMedCloud/BioMedCloud-frontend) (website), [`BioMedCloud-lambda-infra`](https://github.com/BioMedCloud/BioMedCloud-lambda-infra) (Lambda functions that submit, describe and terminate jobs), [`BioMedCloud-batch-infra`](https://github.com/BioMedCloud/BioMedCloud-batch-infra) (job queues and compute environments).
+Related repositories: [`frontend`](https://github.com/BioMedCloud/frontend) (website), [`lambda-infra`](https://github.com/BioMedCloud/lambda-infra) (Lambda functions that submit, describe and terminate jobs), [`batch-infra`](https://github.com/BioMedCloud/batch-infra) (job queues and compute environments).
 
 ## Installation
 
@@ -84,7 +84,7 @@ Every variable without a default value is required, unless it is marked as optio
 | `BUCKET` | | Bucket for the output of tasks. |
 | `NANORESCLOUD_DATASET_BUCKET` | `nanorescloud-dataset` | Bucket for uploaded files. Set it to a bucket of your own. |
 | `NANORESCLOUD_DATASET_PREFIX` | `uploads/` | Folder for uploaded files. |
-| `LAMBDA_TRIGGER`, `LAMBDA_DESCRIBER`, `LAMBDA_TERMINATOR` | | Names or ARNs of the functions deployed from [`BioMedCloud-lambda-infra`](https://github.com/BioMedCloud/BioMedCloud-lambda-infra), by default `SMLMBatchTrigger`, `SMLMBatchDescriber`, `SMLMBatchTerminator`. |
+| `LAMBDA_TRIGGER`, `LAMBDA_DESCRIBER`, `LAMBDA_TERMINATOR` | | Names or ARNs of the functions deployed from [`lambda-infra`](https://github.com/BioMedCloud/lambda-infra), by default `SMLMBatchTrigger`, `SMLMBatchDescriber`, `SMLMBatchTerminator`. |
 | `TASK_OUTPUT_FILE_PRESIGNED_URL_EXPIRE_MINUTES` | `2` | Lifetime of the download links of results. |
 
 ### Login and email
@@ -138,7 +138,7 @@ Run the server:
 
 ## Deployment
 
-1. Deploy [`BioMedCloud-batch-infra`](https://github.com/BioMedCloud/BioMedCloud-batch-infra), then [`BioMedCloud-lambda-infra`](https://github.com/BioMedCloud/BioMedCloud-lambda-infra). Create the two S3 buckets and verify the sender address in SES.
+1. Deploy [`batch-infra`](https://github.com/BioMedCloud/batch-infra), then [`lambda-infra`](https://github.com/BioMedCloud/lambda-infra). Create the two S3 buckets and verify the sender address in SES.
 2. Allow the site to upload to and download from the buckets in their CORS configuration (`PUT` for uploads with `ETag` in `ExposeHeaders`, `GET` for results).
 3. Provide MySQL and Redis, and set the environment variables. `ENV` must not be `DEV`.
 4. Install the packages with `poetry install` and start the server with `python main.py`.
