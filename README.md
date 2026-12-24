@@ -4,55 +4,18 @@ The API server of BioMedCloud, a cloud computing platform for biomedical image a
 
 Related repositories: [`frontend`](https://github.com/BioMedCloud/frontend) (website), [`lambda-infra`](https://github.com/BioMedCloud/lambda-infra) (Lambda functions that submit, describe and terminate jobs), [`batch-infra`](https://github.com/BioMedCloud/batch-infra) (job queues and compute environments).
 
-## Installation
+## Setup
 
-### Install Miniconda
-
-Install Miniconda from [its official website](https://www.anaconda.com/docs/getting-started/miniconda/main). Note that we use Miniconda instead of Anaconda Distribution, allowing for a smaller disk footprint.
-
-Miniconda includes the CLI tool called "conda".
-
-### Create a conda environment
-
-Create a conda environment from the `environment.yml` file:
+Requires [Miniconda](https://www.anaconda.com/docs/getting-started/miniconda/main).
 
 ```shell
-$ conda env create -f environment.yml
+conda env create -f environment.yml          # create the environment "back" with Python and Poetry
+conda activate back
+poetry install --with dev
+pre-commit install --hook-type commit-msg    # check commit messages
 ```
 
-This creates a conda environment with Python and Poetry installed.
-
-To verify that the new environment was installed, use
-
-```shell
-$ conda env list
-```
-
-Activate the environment:
-
-```shell
-$ conda activate back
-```
-
-### Install packages
-
-Install the packages including those in the group "dev":
-
-```shell
-(back) $ poetry install --with dev
-```
-
-### Install git hooks
-
-Use the tool `pre-commit` to install a git hook that checks git commit messages:
-
-```shell
-(back) $ pre-commit install --hook-type commit-msg
-```
-
-### Create the .env file
-
-Create a file named `.env` in the root directory of this repo with the variables of the next section. Never commit it.
+Then create a `.env` file in the root directory with the variables below. Never commit it.
 
 ## Environment variables
 
@@ -124,16 +87,9 @@ The redirect URIs must have the same host as the frontend and be registered at t
 
 ## Run the server
 
-Activate the environment:
-
 ```shell
-$ conda activate back
-```
-
-Run the server:
-
-```shell
-(back) $ python main.py
+conda activate back
+python main.py
 ```
 
 ## Deployment
@@ -148,40 +104,21 @@ Deploy matching versions of the backend and frontend together. The Google and Gi
 
 ## Testing
 
-The tests need MySQL with an empty database named `temp_test_db`, whose tables are deleted after each test, and Redis. The other required environment variables can have any valid value.
-
-To run all the Pytest tests:
+The tests need Redis and MySQL with an empty database named `temp_test_db`, whose tables are deleted after each test. The other required environment variables can have any valid value.
 
 ```shell
-(back) $ pytest
+pytest               # all tests except external ones
+pytest -m external   # tests that use real cloud drives or run real AWS jobs
 ```
 
-Tests that use real cloud drives or run real jobs on AWS are marked with `external` and skipped by default. They need real credentials and the four `*_TEST_FILE_URL` variables. The tests of tasks start jobs that cost money. To run them:
+External tests need real credentials and the four `*_TEST_FILE_URL` variables. The tests of tasks start jobs that cost money.
+
+## Other commands
 
 ```shell
-(back) $ pytest -m external
-```
-
-## Package management
-
-To add a new package to `pyproject.toml` and install it:
-
-```shell
-(back) $ poetry add [NAME_OF_PACKAGE]
-```
-
-If the package is only needed in development (e.g., only needed to test the project or to build the documentation), add the package as development dependency:
-
-```shell
-(back) $ poetry add --group dev [NAME_OF_PACKAGE]
-```
-
-## Uninstallation
-
-To remove the environment:
-
-```shell
-$ conda remove --name back --all
+poetry add <package>               # add a package
+poetry add --group dev <package>   # add a package used only in development, such as for tests or docs
+conda remove --name back --all     # remove the environment
 ```
 
 ## License
