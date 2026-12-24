@@ -1,0 +1,145 @@
+{
+  "id": "inspr_biplane",
+  "params": [
+    {
+      "id": "pixel_size",
+      "required": true,
+      "type": "float",
+      "min": 0.01,
+      "max": 1.0
+    },
+    {
+      "id": "biplane_distance",
+      "required": true,
+      "type": "float",
+      "min": -2.0,
+      "max": 2.0
+    },
+    {
+      "id": "gain",
+      "required": false,
+      "type": "float",
+      "min": 0.0,
+      "max": 100.0
+    },
+    {
+      "id": "offset",
+      "required": false,
+      "type": "float",
+      "min": 0.0,
+      "max": 10000.0
+    },
+    {
+      "id": "numerical_aperture",
+      "required": false,
+      "type": "float",
+      "default": 1.35,
+      "min": 0.5,
+      "max": 1.6
+    },
+    {
+      "id": "emission_wavelength",
+      "required": false,
+      "type": "float",
+      "default": 0.635,
+      "min": 0.3,
+      "max": 1.0
+    },
+    {
+      "id": "refractive_index",
+      "required": false,
+      "type": "float",
+      "default": 1.406,
+      "min": 1.0,
+      "max": 1.6
+    },
+    {
+      "id": "n_med",
+      "required": false,
+      "type": "float",
+      "default": 1.352,
+      "min": 1.0,
+      "max": 1.6
+    },
+    {
+      "id": "false_positive_rate",
+      "required": false,
+      "type": "float",
+      "default": 1e-9,
+      "min": 1e-12,
+      "max": 0.01
+    },
+    {
+      "id": "subregion_size",
+      "required": false,
+      "type": "int",
+      "default": 11,
+      "min": 5,
+      "max": 41
+    },
+    {
+      "id": "subregion_size_model_generation",
+      "required": false,
+      "type": "int",
+      "default": 32,
+      "min": 11,
+      "max": 64
+    },
+    {
+      "id": "min_pixels",
+      "required": false,
+      "type": "int",
+      "default": 5,
+      "min": 1,
+      "max": 50
+    },
+    {
+      "id": "max_pixels",
+      "required": false,
+      "type": "int",
+      "default": 15,
+      "min": 1,
+      "max": 200
+    },
+    {
+      "id": "min_distance",
+      "required": false,
+      "type": "int",
+      "default": 8,
+      "min": 1,
+      "max": 50
+    },
+    {
+      "id": "batch_size",
+      "required": false,
+      "type": "int",
+      "default": 2000,
+      "min": 100,
+      "max": 10000
+    },
+    {
+      "id": "amplify_factor",
+      "required": false,
+      "type": "int",
+      "default": 10,
+      "min": 1,
+      "max": 100
+    },
+    {
+      "id": "super_resolution_image_rendering_sigma",
+      "required": false,
+      "type": "float",
+      "default": 2.0,
+      "min": 0.1,
+      "max": 20.0
+    },
+    {
+      "id": "contrast_stretching_percentile",
+      "required": false,
+      "type": "int",
+      "default": 99,
+      "min": 50,
+      "max": 100
+    }
+  ]
+}

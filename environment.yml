@@ -1,0 +1,7 @@
+name: back
+channels:
+  - conda-forge # this can provide more up-to-date packages
+  - defaults
+dependencies:
+  - python=3.11.5
+  - poetry # Not specifying a version for Poetry because Zeabur uses the latest version

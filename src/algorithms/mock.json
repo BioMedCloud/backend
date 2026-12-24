@@ -1,0 +1,27 @@
+{
+  "id": "mock",
+  "params": [
+    {
+      "id": "some_param",
+      "required": true,
+      "type": "int",
+      "min": 0,
+      "max": 100
+    },
+    {
+      "id": "some_other_param",
+      "required": false,
+      "default": 0.5,
+      "type": "float",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "yet_another_param",
+      "required": false,
+      "type": "float",
+      "min": -5,
+      "max": 5
+    }
+  ]
+}

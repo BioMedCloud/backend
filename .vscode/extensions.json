@@ -1,0 +1,9 @@
+{
+  "recommendations": [
+    "ms-python.autopep8",
+    "mohd-akram.vscode-html-format",
+    "george-alisson.html-preview-vscode",
+    "wholroyd.jinja",
+    "ms-python.isort"
+  ]
+}

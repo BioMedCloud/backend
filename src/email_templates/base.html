@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+    .container {
+      width: 80%;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .header {
+      background-color: #4CAF50;
+      color: white;
+      padding: 10px;
+      text-align: center;
+    }
+    .content {
+      padding: 20px;
+      background-color: #f4f4f4;
+    }
+    .footer {
+      text-align: center;
+      padding: 10px;
+      background-color: #333;
+      color: white;
+    }
+  </style>
+    <title></title>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1> {% block header required %}{% endblock %} </h1>
+      </div>
+      <div class="content">
+        {% block content required %}{% endblock %}
+      </div>
+      <div class="footer">
+        &copy; BioMedCloud
+      </div>
+    </div>
+  </body>
+</html>

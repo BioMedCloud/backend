@@ -1,0 +1,67 @@
+# This file uses the new format introduced by Poetry 2.x, different from that of Poetry 1.x.
+# Poetry is configured to look for dependencies on PyPI by default.
+[project]
+name = "cloud"
+version = "0.1.0"
+description = "Backend of BioMedCloud, a cloud computing platform for biomedical image analysis"
+license = "Apache-2.0"
+authors = [
+    { name = "Tao Zhou" },
+    { name = "Rongkang Xiong" },
+]
+readme = "README.md"
+requires-python= ">=3.11,<4.0"
+# With Poetry 2.0, use the project.dependencies section instead of tool.poetry.dependencies.
+dependencies = [
+    "loguru (>=0.7.2,<0.8.0)",
+    "fastapi (>=0.124.4,<1.0.0)",
+    "uvicorn[standard] (>=0.23.2,<0.24.0)",
+    "boto3 (>=1.28.79,<2.0.0)",
+    "twisted (>=23.10.0,<24.0.0)",
+    "bcrypt (>=4.0.1,<5.0.0)",
+    "jinja2 (>=3.1.2,<4.0.0)",
+    "beautifulsoup4 (>=4.13.3,<5.0.0)",
+    "lxml (>=5.3.1,<6.0.0)",
+    "redis (>=5.0.1,<6.0.0)",
+    "pymysql (>=1.1.0,<2.0.0)",
+    "httpx (>=0.25.2,<0.26.0)",
+    "colorama (>=0.4.6,<0.5.0)",
+    "python-multipart (>=0.0.6,<0.0.7)",
+    "cryptography (>=41.0.7,<42.0.0)",
+    "pydantic[email] (>=2.5.2,<3.0.0)",
+    "pydantic-settings (>=2.1.0,<3.0.0)",
+    "sqlalchemy (>=2.0.24,<3.0.0)",
+    "passlib[bcrypt] (>=1.7.4,<2.0.0)",
+    "python-jose[cryptography] (>=3.3.0,<4.0.0)",
+    "sqlalchemy-utc (>=0.14.0,<0.15.0)",
+    "google-api-python-client (>=2.122.0,<3.0.0)",
+    "google-auth (>=2.28.2,<3.0.0)",
+    "dropbox (>=12.0.2,<13.0.0)",
+    "requests (>=2.31.0,<3.0.0)",
+    "pyjwt (>=2.8.0,<3.0.0)",
+    "python-dotenv (>=1.0.0,<2.0.0)"
+]
+
+[tool.poetry]
+package-mode = false # Using Poetry only for dependency management but not for packaging
+
+# However, there are some cases where you might still need to use tool.poetry.dependencies.
+[tool.poetry.dependencies]
+
+[tool.poetry.group.dev]
+# Declare the group "dev" optional, so that "poetry install" by default (e.g. on Zeabur) skips it.
+optional = true
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.4.3"
+pytest-asyncio = "^0.21.1"
+pytest-tornasync = "^0.6.0.post2"
+pytest-trio = "^0.8.0"
+pytest-twisted = "^1.14.0"
+polyfactory = "^2.13.0"
+pre-commit = "^3.6.0"
+pytest-timeout = "^2.3.1"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

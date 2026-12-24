@@ -1,0 +1,67 @@
+{
+  "id": "two_d_gaussian",
+  "params": [
+    {
+      "id": "pixel_size",
+      "required": true,
+      "type": "float",
+      "min": 0.05,
+      "max": 1
+    },
+    {
+      "id": "psf_sigma",
+      "required": false,
+      "type": "float",
+      "min": 0.1,
+      "max": 5
+    },
+    {
+      "id": "subregion_size",
+      "required": false,
+      "type": "int",
+      "default": 3,
+      "min": 2,
+      "max": 40
+    },
+    {
+      "id": "intensity_threshold",
+      "required": false,
+      "type": "float",
+      "default": 3,
+      "min": 3,
+      "max": 40
+    },
+    {
+      "id": "distance_threshold",
+      "required": false,
+      "type": "float",
+      "default": 3,
+      "min": 3,
+      "max": 40
+    },
+    {
+      "id": "amplify_factor",
+      "required": false,
+      "type": "float",
+      "default": 10,
+      "min": 1,
+      "max": 20
+    },
+    {
+      "id": "super_resolution_image_rendering_sigma",
+      "required": false,
+      "type": "float",
+      "default": 0.3,
+      "min": 0.1,
+      "max": 10
+    },
+    {
+      "id": "contrast_stretching_percentile",
+      "required": false,
+      "type": "float",
+      "default": 99,
+      "min": 0.1,
+      "max": 100
+    }
+  ]
+}

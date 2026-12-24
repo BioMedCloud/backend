@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block header %}
+Welcome to BioMedCloud!
+{% endblock %}
+{% block content %}
+<h2>Hello {{ user_email }}, </h2>
+<p>Thank you for registering with BioMedCloud, your advanced
+  computational cloud platform. We're excited to have you on board!</p>
+<p>To complete your registration and verify your email, please copy and
+  paste the code below:</p>
+<h2>Your register verification code is: <span
+    style="padding: 10px 15px; background-color: #4CAF50; color: white; text-decoration: none; border-radius: 5px;">
+    {{ verification_code }}</span>
+</h2>
+<p>It will expire in <strong> {{ expire_minutes }} </strong> minutes. </p>
+<p>Please enter this code to complete your account verification.</p>
+<p>If this is not your operation, please ignore this email.</p>
+<p>If you have any questions, feel free to contact our support team at
+  noreply@nanorescloud.com.</p>
+<p>Thank you for choosing BioMedCloud for your computational needs.</p>
+{% endblock %}
