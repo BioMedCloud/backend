@@ -17,8 +17,8 @@ from src.database.mysql import SessionLocal
 
 router = APIRouter(prefix="/api/datasets", tags=["datasets"])
 
-BUCKET = os.getenv("NANORESCLOUD_DATASET_BUCKET", "nanorescloud-dataset")
-PREFIX = os.getenv("NANORESCLOUD_DATASET_PREFIX", "uploads/")
+BUCKET = os.getenv("BIOMEDCLOUD_DATASET_BUCKET", "biomedcloud-dataset")
+PREFIX = os.getenv("BIOMEDCLOUD_DATASET_PREFIX", "uploads/")
 REGION = os.getenv("AWS_REGION") or os.getenv("AWS_DEFAULT_REGION") or "us-east-2"
 
 s3 = boto3.client("s3", region_name=REGION, config=Config(s3={"addressing_style": "virtual"}))

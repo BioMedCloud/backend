@@ -15,7 +15,7 @@ from src.schemas.common import BusinessException, ErrorMessageId
 
 
 REQUEST_TIMEOUT = 20
-USER_AGENT = "Mozilla/5.0 (compatible; NanoResCloud/1.0)"
+USER_AGENT = "Mozilla/5.0 (compatible; BioMedCloud/1.0)"
 
 
 class DriveFileItem(BaseModel):

@@ -83,9 +83,9 @@ def create_app() -> FastAPI:
         summary="☁️ Cloud Computing Platform for Biomedical Image Analysis",
         description=description,
         contact={
-            "name": "NanoRes LLC",
-            "url": "https://nanorescloud.com/",
-            "email": "noreply@nanorescloud.com",
+            "name": "BioMedCloud",
+            "url": "https://biomedcloud.com/",
+            "email": "noreply@biomedcloud.com",
         },
         openapi_tags=tags_metadata,
         lifespan=lifespan
@@ -94,7 +94,7 @@ def create_app() -> FastAPI:
     if settings.ENV == 'DEV':
         allow_origins = ["*"]
     else:
-        allow_origins = ["https://cloud.nanorescloud.com",
+        allow_origins = ["https://cloud.biomedcloud.com",
                          "http://localhost:8000",
                          "http://localhost:8080"]
 

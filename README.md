@@ -45,8 +45,8 @@ Every variable without a default value is required, unless it is marked as optio
 | `AWS_REGION_NAME` | | Region of the resources above. |
 | `AWS_REGION` | `us-east-2` | Region of the upload bucket. |
 | `BUCKET` | | Bucket for the output of tasks. |
-| `NANORESCLOUD_DATASET_BUCKET` | `nanorescloud-dataset` | Bucket for uploaded files. Set it to a bucket of your own. |
-| `NANORESCLOUD_DATASET_PREFIX` | `uploads/` | Folder for uploaded files. |
+| `BIOMEDCLOUD_DATASET_BUCKET` | `biomedcloud-dataset` | Bucket for uploaded files. Set it to a bucket of your own. |
+| `BIOMEDCLOUD_DATASET_PREFIX` | `uploads/` | Folder for uploaded files. |
 | `LAMBDA_TRIGGER`, `LAMBDA_DESCRIBER`, `LAMBDA_TERMINATOR` | | Names or ARNs of the functions deployed from [`lambda-infra`](https://github.com/BioMedCloud/lambda-infra), by default `SMLMBatchTrigger`, `SMLMBatchDescriber`, `SMLMBatchTerminator`. |
 | `TASK_OUTPUT_FILE_PRESIGNED_URL_EXPIRE_MINUTES` | `2` | Lifetime of the download links of results. |
 
@@ -98,7 +98,7 @@ python main.py
 2. Allow the site to upload to and download from the buckets in their CORS configuration (`PUT` for uploads with `ETag` in `ExposeHeaders`, `GET` for results).
 3. Provide MySQL and Redis, and set the environment variables. `ENV` must not be `DEV`.
 4. Install the packages with `poetry install` and start the server with `python main.py`.
-5. Serve the frontend over HTTPS and forward `/api/` of the same host to this server. If the frontend has another host than `cloud.nanorescloud.com` and calls the API directly, add the host to `allow_origins` in `src/main.py`.
+5. Serve the frontend over HTTPS and forward `/api/` of the same host to this server. If the frontend has another host than `cloud.biomedcloud.com` and calls the API directly, add the host to `allow_origins` in `src/main.py`.
 
 Deploy matching versions of the backend and frontend together. The Google and GitHub logins don't work if only one of them has the exchange of login tickets (`POST /api/auth/oauth/token`).
 
