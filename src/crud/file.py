@@ -4,9 +4,9 @@ from sqlalchemy.orm import Session
 from src.crud.base import (def_create_owned_item,
                            def_get_owned_items_and_total, def_is_item_owned)
 from src.database.mysql import File
-from src.schemas.file import FileCombinedFields, FileUpdateFields
+from src.schemas.file import FileCreateFields, FileUpdateFields
 
-create_file = def_create_owned_item(File, FileCombinedFields)
+create_file = def_create_owned_item(File, FileCreateFields)
 
 get_owned_files_and_total = def_get_owned_items_and_total(File)
 

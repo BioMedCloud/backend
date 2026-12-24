@@ -16,9 +16,8 @@ from src.database.mysql import Task, UserInfo
 from src.schemas.common import (BusinessException, BusinessExceptionContent,
                                 ErrorMessageId, Search, SelectControl, Sort,
                                 SortOrder)
-from src.schemas.file import (FileCombinedFields, FileCreateFields,
-                              FileInputFields, FileItem, FileList,
-                              FileUpdateFields, resolve_storage_url)
+from src.schemas.file import (FileCreateFields, FileInputFields, FileItem,
+                              FileList, FileUpdateFields, resolve_storage_url)
 
 files_router = APIRouter(
     prefix="/api/files",
@@ -45,16 +44,15 @@ async def create_file(input_fields: FileInputFields, user: UserDep, db: DBDep):
     else:
         drive_fields = get_file_drive_fields(raw_url)
 
-    combined_fields = FileCombinedFields(
+    create_fields = FileCreateFields(
         name=drive_fields.name,
         drive=drive_fields.drive,
         size=drive_fields.size,
         description=input_fields.description,
-        uri=None,
         url=raw_url,
     )
 
-    return create_file_row(db, user.id, combined_fields)
+    return create_file_row(db, user.id, create_fields)
 
 
 async def get_select_control_for_files(

@@ -59,7 +59,8 @@ def _build_content_dict_from_orm(config_obj: Any) -> dict[str, Any]:
         if field_name == "biplane_distance" and value is None:
             value = 0.0
 
-        if field_name == "subregion_size" and value is not None and value < 5:
+        # (2 to 4 are valid for `two_d_gaussian`)
+        if alg_id == AlgorithmType.inspr_biplane and field_name == "subregion_size" and value is not None and value < 5:
             value = 11
 
         content[field_name] = value

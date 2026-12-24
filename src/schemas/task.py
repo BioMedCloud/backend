@@ -48,7 +48,3 @@ class TaskAction(StrEnum):
 
 class TaskOutputFile(BaseModel):
     url: HttpUrl
-
-
-class ErrorMessageId(StrEnum):
-    task_not_deletable = "task_not_deletable"

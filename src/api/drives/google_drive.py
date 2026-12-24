@@ -67,7 +67,12 @@ class GoogleDriveHandler(DriveHandler):
                 items=list_zip_files_in_folder(target_id, service),
             )
 
-        except HttpError:
+        except HttpError as e:
+            if e.resp.status == status.HTTP_404_NOT_FOUND:
+                raise BusinessException(
+                    status_code=status.HTTP_404_NOT_FOUND,
+                    id=ErrorMessageId.file_not_found,
+                )
             raise BusinessException(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 id=ErrorMessageId.invalid_file_url,

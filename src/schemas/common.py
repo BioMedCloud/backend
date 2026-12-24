@@ -24,6 +24,7 @@ class ErrorMessageId(StrEnum):
     invalid_task_type = auto()
     task_already_started = auto()
     task_not_started = auto()
+    task_not_deletable = auto()
 
 
 class ErrorShowType(StrEnum):

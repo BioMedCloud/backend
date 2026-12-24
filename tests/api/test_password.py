@@ -16,7 +16,7 @@ CHANGE_PASSWORD_ROUTE = "/api/users/me/password"
 def test_forgot_password_with_non_existent_email(client: TestClient):
     response = client.post(
         FORGOT_PASSWORD_ROUTE,
-        json="non-existent@example.com",
+        json={"email": "non-existent@example.com"},
     )
     assert response.status_code == status.HTTP_202_ACCEPTED, f"{response.content}"
 

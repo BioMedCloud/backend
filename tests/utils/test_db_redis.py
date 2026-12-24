@@ -1,20 +1,33 @@
+import asyncio
+
 from src.database.redis import RedisConnector
 
+KEY = "test:register-code:mail:user@example.com"
 
-async def test_redis():
+
+async def set_and_get():
     redis_server = RedisConnector()
     redis_server.connect()
-    mail_key = "register-code:mail:" + "user@example.com"
-    await redis_server.set(mail_key, '3')
-    value = await redis_server.get(mail_key)
-    print(value)
-    await redis_server.set_with_expire(mail_key, '3', 100)
-    # redis_server.delete_key(mail_key)
+    try:
+        await redis_server.set(KEY, '3')
+        assert await redis_server.get(KEY) == '3'
+        assert await redis_server.get_ttl(KEY) == -1
+
+        await redis_server.set_with_expire(KEY, '4', 100)
+        assert 0 < await redis_server.get_ttl(KEY) <= 100
+
+        # the value can be read only once
+        assert await redis_server.pop(KEY) == '4'
+        assert await redis_server.pop(KEY) is None
+
+        await redis_server.set(KEY, '5')
+        await redis_server.delete(KEY)
+        assert await redis_server.get(KEY) is None
+    finally:
+        await redis_server.delete(KEY)
+        redis_server.close()
 
 
-async def test_get_redis():
-    redis_server = RedisConnector()
-    redis_server.connect()
-    mail_key = "register-code:mail:" + "user@example.com"
-    print(await redis_server.get(mail_key))
-    print(await redis_server.get("123"))
+def test_redis():
+    # Several async plugins of Pytest are installed, so don't depend on which one runs async tests.
+    asyncio.run(set_and_get())

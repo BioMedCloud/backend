@@ -22,13 +22,19 @@ class DriveHandler(ABC):
 
     @staticmethod
     @abstractmethod
-    def get_file_name_and_size(url: HttpUrl) -> tuple[str, int]:
-        pass
-
-    @staticmethod
-    @abstractmethod
     def resolve_items(url: HttpUrl):
         pass
+
+    @classmethod
+    def get_file_name_and_size(cls, url: HttpUrl) -> tuple[str, int]:
+        result = cls.resolve_items(url)
+        if result.type != "file":
+            raise BusinessException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                id=ErrorMessageId.invalid_file_url,
+            )
+        item = result.items[0]
+        return item.name, item.size or 0
 
     @classmethod
     def get_file_drive_fields(cls, url: HttpUrl) -> FileDriveFields:

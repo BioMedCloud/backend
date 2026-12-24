@@ -43,10 +43,9 @@ class OneDriveHandler(DriveHandler):
         matched = (
             host == "1drv.ms"
             or host == "onedrive.live.com"
-            or host.endswith(".sharepoint.com")
-            or host.endswith(".my.sharepoint.com")
-            or host.endswith(".sharepoint.us")
-            or host.endswith(".my.sharepoint.us")
+            # OneDrive for work or school, other SharePoint hosts are handled by `SharePointHandler`
+            or host.endswith("-my.sharepoint.com")
+            or host.endswith("-my.sharepoint.us")
         )
         logger.debug(f"[OneDrive] matches host {host}: {matched}")
         return matched

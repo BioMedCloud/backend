@@ -148,12 +148,18 @@ Deploy matching versions of the backend and frontend together. The Google and Gi
 
 ## Testing
 
-The tests need MySQL with an empty database named `temp_test_db`, whose tables are deleted after each test, and Redis. The tests of cloud drives and tasks also need real credentials.
+The tests need MySQL with an empty database named `temp_test_db`, whose tables are deleted after each test, and Redis. The other required environment variables can have any valid value.
 
 To run all the Pytest tests:
 
 ```shell
 (back) $ pytest
+```
+
+Tests that use real cloud drives or run real jobs on AWS are marked with `external` and skipped by default. They need real credentials and the four `*_TEST_FILE_URL` variables. The tests of tasks start jobs that cost money. To run them:
+
+```shell
+(back) $ pytest -m external
 ```
 
 ## Package management

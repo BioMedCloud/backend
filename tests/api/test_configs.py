@@ -37,12 +37,10 @@ CONFIG_CONTENT_SCHEMAS = {
 
 
 def get_random_config_fields_dict(**kwargs: Any):
-    if 'type' in kwargs:
-        alg_type = AlgorithmType(kwargs.pop('type'))
-        content = ModelFactory.create_factory(CONFIG_CONTENT_SCHEMAS[alg_type]).build()
-        config = ConfigFieldsFactory.build(**kwargs, content=content)
-    else:
-        config = ConfigFieldsFactory.build(**kwargs)
+    # `type` must be the same as the type of `content`, so they can't be generated independently
+    alg_type = AlgorithmType(kwargs.pop('type', None) or random.choice(ALGORITHM_TYPES))
+    content = ModelFactory.create_factory(CONFIG_CONTENT_SCHEMAS[alg_type]).build()
+    config = ConfigFieldsFactory.build(**kwargs, type=alg_type, content=content)
     return config.model_dump()
 
 
@@ -165,7 +163,7 @@ def test_create_configs_with_only_required_fields(client: TestClient):
             if field_info.is_required()
         }
 
-        config_fields = {"name": "minimal config", "content": content}
+        config_fields = {"name": "minimal config", "type": alg_type, "content": content}
         returned_config = create_config(client, access_token, config_fields)
         assert returned_config["type"] == alg_type
         returned_content = returned_config["content"]
@@ -180,6 +178,14 @@ def test_create_configs_with_only_required_fields(client: TestClient):
                 else:
                     assert_scalars_equal_with_float_tolerance(
                         field_info.default, returned_content[name])
+
+
+def test_smallest_subregion_size(client: TestClient):
+    """The value returned must be the one that is stored and used by the job."""
+    access_token = login(client)
+    content = {"type": "two_d_gaussian", "pixel_size": 0.1, "subregion_size": 2}
+    create_config(client, access_token, {"name": "small", "type": "two_d_gaussian", "content": content})
+    assert get_single_config(client, access_token)["content"]["subregion_size"] == 2
 
 
 def update_config(cli: TestClient, access_token: str, config_id: str, config_fields_dict):
