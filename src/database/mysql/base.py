@@ -207,6 +207,7 @@ class AlgorithmType(StrEnum):
     mock = "mock"
     two_d_gaussian = "two_d_gaussian"
     inspr_biplane = "inspr_biplane"
+    resnet50 = "resnet50"
 
 
 class UserInfo(UUIDMixin, TimestampMixin, Base):

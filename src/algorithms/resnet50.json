@@ -1,0 +1,21 @@
+{
+  "id": "resnet50",
+  "params": [
+    {
+      "id": "batch_size",
+      "required": false,
+      "type": "int",
+      "default": 16,
+      "min": 1,
+      "max": 64
+    },
+    {
+      "id": "gradcam_samples",
+      "required": false,
+      "type": "int",
+      "default": 8,
+      "min": 0,
+      "max": 64
+    }
+  ]
+}
