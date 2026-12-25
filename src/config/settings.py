@@ -37,6 +37,10 @@ class Settings(BaseSettings):
     # Whether browsers send the login cookies only over HTTPS. If not set, it is off only when ENV is "DEV".
     COOKIE_SECURE: bool | None = None
 
+    # Emails, or domains such as "@example.com", of the users who may upload files and start tasks, separated by commas.
+    # If it is empty, every user may.
+    COMPUTE_ALLOWED_EMAILS: str = ""
+
     # Uvicorn
     HOST: str = "127.0.0.1"
     PORT: int = 8090
@@ -55,8 +59,9 @@ class Settings(BaseSettings):
     REDIS_DB: int
 
     # AWS, for email sending
-    AWS_ACCESS_KEY_ID: str
-    AWS_SECRET_ACCESS_KEY: str
+    # Leave the keys unset on a server with an IAM role, boto3 then uses the role.
+    AWS_ACCESS_KEY_ID: str | None = None
+    AWS_SECRET_ACCESS_KEY: str | None = None
     AWS_REGION_NAME: str
 
     # For email
@@ -103,8 +108,15 @@ class Settings(BaseSettings):
     def is_cookie_secure(self) -> bool:
         return self.ENV != "DEV" if self.COOKIE_SECURE is None else self.COOKIE_SECURE
 
+    def can_use_compute(self, email: str) -> bool:
+        allowed = [e.strip().lower() for e in self.COMPUTE_ALLOWED_EMAILS.split(",") if e.strip()]
+        email = email.lower()
+        return not allowed or email in allowed or "@" + email.rsplit("@", 1)[-1] in allowed
+
     def get_frontend_url(self):
-        return f"{self.FRONTEND_SCHEME}://{self.FRONTEND_HOST}:{self.FRONTEND_PORT}"
+        url = f"{self.FRONTEND_SCHEME}://{self.FRONTEND_HOST}"
+        is_default_port = {"http": 80, "https": 443}.get(self.FRONTEND_SCHEME) == self.FRONTEND_PORT
+        return url if is_default_port else f"{url}:{self.FRONTEND_PORT}"
 
 
 settings = Settings()  # type: ignore

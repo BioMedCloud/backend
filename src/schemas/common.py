@@ -25,6 +25,7 @@ class ErrorMessageId(StrEnum):
     task_already_started = auto()
     task_not_started = auto()
     task_not_deletable = auto()
+    compute_not_allowed = auto()
 
 
 class ErrorShowType(StrEnum):

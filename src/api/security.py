@@ -88,6 +88,12 @@ async def get_current_user(security_scopes: SecurityScopes, token: Annotated[str
             )
     return user
 
+
+def check_compute_allowed(email: str) -> None:
+    if not settings.can_use_compute(email):
+        raise BusinessException(status_code=status.HTTP_403_FORBIDDEN, id=ErrorMessageId.compute_not_allowed)
+
+
 UserDep = Annotated[UserInfo, Depends(get_current_user)]
 AdminDep = Annotated[UserInfo, Security(get_current_user, scopes=["users"])]
 

@@ -84,8 +84,7 @@ def create_app() -> FastAPI:
         description=description,
         contact={
             "name": "BioMedCloud",
-            "url": "https://biomedcloud.com/",
-            "email": "noreply@biomedcloud.com",
+            "url": "https://github.com/BioMedCloud",
         },
         openapi_tags=tags_metadata,
         lifespan=lifespan
@@ -94,9 +93,7 @@ def create_app() -> FastAPI:
     if settings.ENV == 'DEV':
         allow_origins = ["*"]
     else:
-        allow_origins = ["https://cloud.biomedcloud.com",
-                         "http://localhost:8000",
-                         "http://localhost:8080"]
+        allow_origins = [settings.get_frontend_url()]
 
     app.add_middleware(
         CORSMiddleware,

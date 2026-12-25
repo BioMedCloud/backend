@@ -12,6 +12,7 @@ from fastapi import APIRouter, Cookie, Header, HTTPException
 from pydantic import BaseModel, Field
 from sqlalchemy import text
 
+from src.api.security import check_compute_allowed
 from src.config.settings import settings
 from src.database.mysql import SessionLocal
 
@@ -297,6 +298,7 @@ def multipart_init(
     token_cookie: str | None = Cookie(default=None, alias="token"),
 ):
     user_identifier = _get_user_identifier_from_request(authorization, access_token, auth_cookie, token_cookie)
+    check_compute_allowed(user_identifier)
 
     filename = _sanitize_filename(req.filename)
     sub = _sanitize_subdir(req.subdir) if req.subdir else ""
@@ -385,6 +387,7 @@ def presign(
     token_cookie: str | None = Cookie(default=None, alias="token"),
 ):
     user_identifier = _get_user_identifier_from_request(authorization, access_token, auth_cookie, token_cookie)
+    check_compute_allowed(user_identifier)
 
     filename = _sanitize_filename(req.filename)
     sub = _sanitize_subdir(req.subdir) if req.subdir else ""

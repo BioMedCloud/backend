@@ -28,6 +28,7 @@ Every variable without a default value is required, unless it is marked as optio
 | `ENV` | | `DEV` for development. Any other value, such as `PROD`, means production. |
 | `HOST`, `PORT` | `127.0.0.1`, `8090` | Address the server listens on. Use `0.0.0.0` in a container. |
 | `COOKIE_SECURE` | on, unless `ENV=DEV` | Whether browsers send the login cookies only over HTTPS. Set it to `false` only to test another `ENV` over plain HTTP. |
+| `COMPUTE_ALLOWED_EMAILS` | not set | Optional. Emails, or domains such as `@example.com`, of the users who may upload files and start tasks, separated by commas. If it is not set, every user may. |
 | `TEST_ACCOUNT_PASSWORD` | not set | Optional. If it is set and `ENV=DEV`, test accounts, including an admin, are created on startup. |
 
 ### Database and cache
@@ -41,7 +42,7 @@ Every variable without a default value is required, unless it is marked as optio
 
 | Variable | Default | Description |
 | --- | --- | --- |
-| `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` | | Credentials for S3, SES and Lambda. |
+| `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` | not set | Optional. Credentials for S3, SES and Lambda. Leave them unset on a server with an IAM role. |
 | `AWS_REGION_NAME` | | Region of the resources above. |
 | `AWS_REGION` | `us-east-2` | Region of the upload bucket. |
 | `BUCKET` | | Bucket for the output of tasks. |
@@ -98,7 +99,7 @@ python main.py
 2. Allow the site to upload to and download from the buckets in their CORS configuration (`PUT` for uploads with `ETag` in `ExposeHeaders`, `GET` for results).
 3. Provide MySQL and Redis, and set the environment variables. `ENV` must not be `DEV`.
 4. Install the packages with `poetry install` and start the server with `python main.py`.
-5. Serve the frontend over HTTPS and forward `/api/` of the same host to this server. If the frontend has another host than `cloud.biomedcloud.com` and calls the API directly, add the host to `allow_origins` in `src/main.py`.
+5. Serve the frontend over HTTPS and forward `/api/` of the same host to this server. Set `FRONTEND_SCHEME`, `FRONTEND_HOST` and `FRONTEND_PORT` to the address of the site; other origins can't call the API.
 
 Deploy matching versions of the backend and frontend together. The Google and GitHub logins don't work if only one of them has the exchange of login tickets (`POST /api/auth/oauth/token`).
 

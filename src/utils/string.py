@@ -49,8 +49,12 @@ def get_password_hash(password: str) -> str:
 
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
-    decoded_hashed_password = base64.b64decode(hashed_password.encode('utf-8'))
-    return bcrypt.checkpw(plain_password.encode('utf-8'), decoded_hashed_password)
+    try:
+        decoded_hashed_password = base64.b64decode(hashed_password.encode('utf-8'))
+        return bcrypt.checkpw(plain_password.encode('utf-8'), decoded_hashed_password)
+    except ValueError:
+        # accounts created by a Google or GitHub login have no password hash
+        return False
 
 
 def get_task_output_folder(task_id: str) -> str:

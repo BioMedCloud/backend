@@ -6,7 +6,7 @@ from loguru import logger
 from pydantic import TypeAdapter
 
 from src.api.dependencies import DBDep, PaginationDep
-from src.api.security import UserDep
+from src.api.security import UserDep, check_compute_allowed
 from src.crud.config import get_one_config, is_config_owned
 from src.crud.file import is_file_owned
 from src.crud.task import create_task as create_task_row
@@ -371,6 +371,7 @@ async def perform_task_action(
 
     match action:
         case TaskAction.start:
+            check_compute_allowed(user.email)
             if task.job_id:
                 raise BusinessException(
                     status_code=status.HTTP_409_CONFLICT,
