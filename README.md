@@ -56,7 +56,7 @@ Every variable without a default value is required, unless it is marked as optio
 | --- | --- | --- |
 | `JWT_ACCESS_TOKEN_SECRET`, `JWT_RESET_PWD_TOKEN_SECRET` | | Two different secrets for signing tokens. |
 | `JWT_ALGORITHM` | `HS256` | |
-| `JWT_ACCESS_TOKEN_EXPIRE_MINUTES` | `30` | Lifetime of a login. |
+| `JWT_ACCESS_TOKEN_EXPIRE_MINUTES` | `180` | Lifetime of a login. |
 | `JWT_RESET_PWD_TOKEN_EXPIRE_HOURS` | `2` | Lifetime of a link for resetting the password. |
 | `SENDER_NAME`, `SENDER_EMAIL` | | Sender of emails. The address must be verified in SES. |
 | `EMAIL_VERIFICATION_CODE_EXPIRE_MINUTES` | `5` | |

@@ -68,7 +68,7 @@ class Settings(BaseSettings):
     # to generate a secret key, use the command: "openssl rand -hex 32"
     JWT_ALGORITHM: str = "HS256"
     JWT_ACCESS_TOKEN_SECRET: str
-    JWT_ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
+    JWT_ACCESS_TOKEN_EXPIRE_MINUTES: int = 180
     JWT_RESET_PWD_TOKEN_SECRET: str
     JWT_RESET_PWD_TOKEN_EXPIRE_HOURS: int = 2
 
