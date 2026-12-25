@@ -2,6 +2,7 @@ from urllib.parse import urlparse
 
 import boto3
 import botocore
+from botocore.config import Config
 from botocore.exceptions import BotoCoreError, ClientError, ParamValidationError
 from loguru import logger
 
@@ -19,7 +20,10 @@ class S3Client:
         self.client = boto3.client('s3',
                                    aws_access_key_id=aws_access_key_id,
                                    aws_secret_access_key=aws_secret_access_key,
-                                   region_name=aws_region_name)
+                                   region_name=aws_region_name,
+                                   # Sign URLs for the regional endpoint. The global one redirects requests
+                                   # for new buckets, which makes the signature invalid.
+                                   config=Config(s3={"addressing_style": "virtual"}))
         self.bucket = bucket
 
     def get_object_body_as_str(self, key: str):
