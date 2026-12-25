@@ -47,7 +47,7 @@ Every variable without a default value is required, unless it is marked as optio
 | `BUCKET` | | Bucket for the output of tasks. |
 | `BIOMEDCLOUD_DATASET_BUCKET` | `biomedcloud-dataset` | Bucket for uploaded files. Set it to a bucket of your own. |
 | `BIOMEDCLOUD_DATASET_PREFIX` | `uploads/` | Folder for uploaded files. |
-| `LAMBDA_TRIGGER`, `LAMBDA_DESCRIBER`, `LAMBDA_TERMINATOR` | | Names or ARNs of the functions deployed from [`lambda-infra`](https://github.com/BioMedCloud/lambda-infra), by default `SMLMBatchTrigger`, `SMLMBatchDescriber`, `SMLMBatchTerminator`. |
+| `LAMBDA_TRIGGER`, `LAMBDA_DESCRIBER`, `LAMBDA_TERMINATOR` | | Names or ARNs of the functions deployed from [`lambda-infra`](https://github.com/BioMedCloud/lambda-infra), by default `BioMedBatchTrigger`, `BioMedBatchDescriber`, `BioMedBatchTerminator`. |
 | `TASK_OUTPUT_FILE_PRESIGNED_URL_EXPIRE_MINUTES` | `2` | Lifetime of the download links of results. |
 
 ### Login and email
