@@ -208,6 +208,7 @@ class AlgorithmType(StrEnum):
     two_d_gaussian = "two_d_gaussian"
     inspr_biplane = "inspr_biplane"
     resnet50 = "resnet50"
+    spleen_seg = "spleen_seg"
 
 
 class UserInfo(UUIDMixin, TimestampMixin, Base):
