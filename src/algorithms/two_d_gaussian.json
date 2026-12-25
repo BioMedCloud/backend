@@ -19,7 +19,7 @@
       "id": "subregion_size",
       "required": false,
       "type": "int",
-      "default": 3,
+      "default": 11,
       "min": 2,
       "max": 40
     },
